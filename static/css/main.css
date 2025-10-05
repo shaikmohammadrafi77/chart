@@ -1,0 +1,28 @@
+.dashboard-sidebar {
+    width: 200px;
+    background: #f1f1f1;
+    padding: 20px;
+    position: fixed;
+    top: 70px;
+    bottom: 0;
+    overflow-y: auto;
+}
+
+.dashboard-sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.dashboard-sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.dashboard-sidebar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+.dashboard-sidebar ul li a:hover {
+    color: #2196f3;
+}

@@ -1,0 +1,18 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url('../images/bg_watermark.png') center center no-repeat;
+    background-size: contain;
+    background-attachment: fixed;
+}
+
+.auth-container {
+    width: 350px;
+    margin: 100px auto;
+    background: rgba(255,255,255,0.85);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px #aaa;
+}
+
+button { padding: 10px 20px; margin-top: 10px; cursor: pointer; }
+footer { text-align: center; padding: 15px; background:#f1f1f1; position:fixed; width:100%; bottom:0; }

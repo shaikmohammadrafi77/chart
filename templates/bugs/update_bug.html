@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Update Bug: {{ bug.title }}</h2>
+
+<form method="POST">
+    <label>Status</label>
+    <select name="status">
+        <option value="Open" {% if bug.status=='Open' %}selected{% endif %}>Open</option>
+        <option value="In Progress" {% if bug.status=='In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Fixed" {% if bug.status=='Fixed' %}selected{% endif %}>Fixed</option>
+        <option value="Closed" {% if bug.status=='Closed' %}selected{% endif %}>Closed</option>
+    </select>
+
+    <label>Final Severity</label>
+    <select name="final_severity">
+        <option value="Critical" {% if bug.final_severity=='Critical' %}selected{% endif %}>Critical</option>
+        <option value="Major" {% if bug.final_severity=='Major' %}selected{% endif %}>Major</option>
+        <option value="Minor" {% if bug.final_severity=='Minor' %}selected{% endif %}>Minor</option>
+        <option value="Trivial" {% if bug.final_severity=='Trivial' %}selected{% endif %}>Trivial</option>
+    </select>
+
+    <label>Resolution Notes</label>
+    <textarea name="notes">{{ bug.resolution_notes if bug.resolution_notes else "" }}</textarea>
+
+    <button type="submit">Update Bug</button>
+</form>
+{% endblock %}

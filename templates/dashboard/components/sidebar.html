@@ -1,0 +1,15 @@
+<aside class="dashboard-sidebar">
+    <ul>
+        {% if current_user.role == 'Admin' %}
+            <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('main.user_management') }}">User Management</a></li>
+            <li><a href="{{ url_for('main.dashboard') }}">System Analytics</a></li>
+        {% elif current_user.role == 'Tester' %}
+            <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('main.report_bug') }}">Report Bug</a></li>
+        {% else %}
+            <li><a href="{{ url_for('main.dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('main.dashboard') }}">Assigned Bugs</a></li>
+        {% endif %}
+    </ul>
+</aside>

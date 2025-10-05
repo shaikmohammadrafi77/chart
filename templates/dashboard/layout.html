@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    {% include 'dashboard/components/header.html' %}
+    {% include 'dashboard/components/sidebar.html' %}
+
+    <main class="dashboard-main">
+        {% block dashboard_content %}{% endblock %}
+    </main>
+
+    {% include 'dashboard/components/footer.html' %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+from flask import Blueprint, render_template, request
+from flask_login import login_required
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+from app.models import BugReport
+import numpy as np  # for safe indexing
+
+main_bp = Blueprint('main_bp', __name__)
+
+@main_bp.route('/duplicate_detection', methods=['GET', 'POST'])
+@login_required
+def duplicate_detection():
+    duplicates = []
+    threshold = 0.5  # similarity threshold
+
+    if request.method == 'POST':
+        user_text = request.form['bug_text'].lower()
+
+        all_bugs = BugReport.query.all()
+        if all_bugs:
+            bug_texts = [bug.title + " " + bug.description for bug in all_bugs]
+
+            # TF-IDF vectors
+            vectorizer = TfidfVectorizer(stop_words='english')
+            tfidf_matrix = vectorizer.fit_transform(bug_texts + [user_text])
+
+            # Convert sparse matrix to array for safe indexing
+            tfidf_array = tfidf_matrix.toarray()
+
+            # Cosine similarity (last row is user_text)
+            similarity_scores = cosine_similarity(tfidf_array[-1].reshape(1, -1), tfidf_array[:-1])[0]
+
+            for i, score in enumerate(similarity_scores):
+                if score >= threshold:
+                    duplicates.append((all_bugs[i], round(score * 100, 2)))
+
+            duplicates.sort(key=lambda x: x[1], reverse=True)
+
+    return render_template('bugs/duplicate_detection.html', duplicates=duplicates)

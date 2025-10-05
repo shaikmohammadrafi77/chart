@@ -1,0 +1,36 @@
+{% extends 'dashboard/layout.html' %}
+
+{% block dashboard_content %}
+<h2>Admin Dashboard</h2>
+
+<div class="info-tabs">
+    <div class="info-tab">
+        <h3>What is E-Bug Tracker?</h3>
+        <p>E-Bug Tracker is a centralized, role-based system for managing software defects throughout the development lifecycle. It helps teams track bugs from initial report to final resolution, replacing spreadsheets and emails.</p>
+        <strong>Value:</strong> Improved communication, streamlined workflows, data-driven decisions.
+    </div>
+    <div class="info-tab">
+        <h3>Usefulness in Software Industry</h3>
+        <ul>
+            <li>Enhanced Communication</li>
+            <li>Early Bug Detection</li>
+            <li>Strategic Tool</li>
+        </ul>
+    </div>
+    <div class="info-tab">
+        <h3>The Role of AI</h3>
+        <ul>
+            <li>AI-Driven Bug Detection</li>
+            <li>Predictive Analysis</li>
+            <li>Automated Classification & Triage</li>
+            <li>Duplicate Detection</li>
+        </ul>
+    </div>
+</div>
+
+<hr>
+<h3>System Analytics</h3>
+<canvas id="bugStatusChart" width="400" height="200"></canvas>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+{% endblock %}

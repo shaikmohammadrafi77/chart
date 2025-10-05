@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Tester Dashboard</h2>
+
+<div class="info-tabs">
+    <div class="info-tab">
+        <h3>What is E-Bug Tracker?</h3>
+        <p>Centralized system for managing software defects from reporting to resolution.</p>
+    </div>
+    <div class="info-tab">
+        <h3>Usefulness in Software Industry</h3>
+        <p>Supports early bug detection, team collaboration, and data-driven product decisions.</p>
+    </div>
+    <div class="info-tab">
+        <h3>The Role of AI</h3>
+        <p>Predicts bug severity automatically and suggests duplicates to avoid redundancy.</p>
+    </div>
+</div>
+
+<hr>
+<h3>Report a Bug</h3>
+<a href="{{ url_for('main.report_bug') }}" class="btn">Report New Bug</a>
+
+<h3>My Reported Bugs</h3>
+<ul>
+    {% for bug in current_user.bug_reports %}
+        <li>{{ bug.title }} - {{ bug.ai_predicted_severity }} - {{ bug.status }}</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
